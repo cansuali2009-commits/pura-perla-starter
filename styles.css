@@ -84,3 +84,70 @@ body {
   color: #6b665c;
   border-top: 1px solid #e2ddd3;
 }
+.progress {
+  font-size: 0.85rem;
+  color: #6b665c;
+  margin-bottom: 4px !important;
+}
+
+.group-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4f6b53;
+  margin-bottom: 8px !important;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.option-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid #d5cfc4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #2c2a26;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option-btn:hover {
+  border-color: #4f6b53;
+  background-color: #f4f7f4;
+}
+
+.option-btn.selected {
+  border-color: #4f6b53;
+  background-color: #e6efe7;
+  font-weight: 600;
+}
+
+.error-msg {
+  font-size: 0.9rem;
+  color: #b42318;
+  min-height: 1.2em;
+  margin-bottom: 12px !important;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #4f6b53;
+  border: 1.5px solid #4f6b53;
+}
+
+.btn-secondary:hover {
+  background-color: #f4f7f4;
+}
