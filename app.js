@@ -219,4 +219,31 @@ function getFlags(answers) {
     longRoutine: answers.routineTime === '10-min'
   };
 }
+// Matches answers to the first fitting routine set (or BASIC_ROUTINE) and returns full product objects.
+function getRoutine(answers) {
+  let chosen = BASIC_ROUTINE;
+
+  if (answers.skinType !== 'normal') {
+    const flags = getFlags(answers);
+    const match = ROUTINE_SETS.find((set) => {
+      const hasAllNeeds = set.needs.every((flag) => flags[flag]);
+      const hasNoMustNot = !set.mustNot.some((flag) => flags[flag]);
+      return hasAllNeeds && hasNoMustNot;
+    });
+
+    if (match) {
+      chosen = match;
+    }
+  }
+
+  const products = chosen.products
+    .map((id) => PRODUCTS.find((product) => product.id === id))
+    .filter(Boolean);
+
+  return {
+    id: chosen.id,
+    products,
+    missing: chosen.missing || []
+  };
+}
 start();
