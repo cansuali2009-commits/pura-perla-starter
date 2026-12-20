@@ -213,3 +213,26 @@ body {
   color: #5c574d;
   margin-bottom: 16px !important;
 }
+.card h2,
+.option-btn,
+.product-name,
+.product-link,
+.missing-note {
+  overflow-wrap: break-word;
+}
+
+.nav-buttons .btn {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 12px;
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 20px 14px;
+  }
+}

@@ -32,3 +32,26 @@ Click through the decision matrix: https://pura-perla-answer-tree.vercel.app
 - `gender` does not change the routine. It is there for a catalogue filter or extras.
 - The weather tip and the catalogue are optional. One small, well-made extra makes your app stand out.
 - Don't edit products.js, questions.js, rules.js or test-cases.js. Your code goes in app.js.
+-----------------
+# Pura Perla – Clean Skin Ritual Advisor
+
+A mobile-friendly plain HTML, CSS, and JavaScript web app for [puraperla.mk](https://puraperla.mk).
+Customers answer up to 16 questions about their skin and get a suggested Pura Perla routine with links to the shop.
+
+## Live URL
+- Live app: `https://YOUR-SITE-NAME.netlify.app/app.html` *(replace after deploying on Netlify)*
+
+## How `getRoutine` works
+1. If `answers.skinType` is `'normal'`, it returns `BASIC_ROUTINE` right away.
+2. Otherwise, it calls `getFlags(answers)` to convert answers into 15 `true`/`false` flags.
+3. It searches `ROUTINE_SETS` in order (Set 6 before Set 5) using `find()`.
+4. A set matches when `every` flag in `needs` is `true` and no flag in `mustNot` is `true` (checked with `some()`).
+5. If no set matches it falls back to `BASIC_ROUTINE`, then maps product IDs to objects from `PRODUCTS`.
+
+## Run locally
+Open `app.html` in your browser. No npm packages or build step needed.
+
+## Notes & credits
+- Prices were copied from `puraperla.mk` (2026-12-15) and labeled as orientation prices (`ориентациона цена`).
+- This advisor gives general care suggestions, not medical advice. Customer answers are never saved or sent.
+- Weather data by Open-Meteo.com *(remove this line if you did not add the optional weather tip)*.
