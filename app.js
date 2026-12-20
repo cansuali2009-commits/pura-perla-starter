@@ -166,10 +166,9 @@ function goBack() {
   }
 }
 
-// Temporary result handler until we build the real result screen in Step 5.
+// Renders the recommended routine, product cards, missing-items note, and disclaimer.
 function showResult(finalAnswers) {
-  console.log('Answers:', finalAnswers);
-
+  const routine = getRoutine(finalAnswers);
   const app = document.getElementById('app');
   app.textContent = '';
 
@@ -177,10 +176,30 @@ function showResult(finalAnswers) {
   card.className = 'card';
 
   const heading = document.createElement('h2');
-  heading.textContent = 'Одговорите се снимени';
+  heading.textContent = routine.id === 'basic'
+    ? 'Твојата основна рутина'
+    : `Твојата предлог-рутина (Сет ${routine.id})`;
 
-  const text = document.createElement('p');
-  text.textContent = 'Отвори ја конзолата (Console) за да го видиш објектот answers.';
+  const list = document.createElement('div');
+  list.className = 'product-list';
+
+  routine.products.forEach((product) => {
+    list.appendChild(createProductCard(product));
+  });
+
+  card.appendChild(heading);
+  card.appendChild(list);
+
+  if (routine.missing.length > 0) {
+    const missingNote = document.createElement('p');
+    missingNote.className = 'missing-note';
+    missingNote.textContent = `Забелешка: следново сè уште не е достапно во продавницата — ${routine.missing.join(', ')}.`;
+    card.appendChild(missingNote);
+  }
+
+  const disclaimer = document.createElement('p');
+  disclaimer.className = 'disclaimer';
+  disclaimer.textContent = 'Овој советник дава општи предлози за нега, не медицински совет. За проблеми со кожата, консултирајте дерматолог.';
 
   const restartButton = document.createElement('button');
   restartButton.type = 'button';
@@ -192,11 +211,50 @@ function showResult(finalAnswers) {
     start();
   });
 
-  card.appendChild(heading);
-  card.appendChild(text);
+  card.appendChild(disclaimer);
   card.appendChild(restartButton);
   app.appendChild(card);
 }
+
+// Builds one product card with name, collection, orientation price, stock status, and shop link.
+function createProductCard(product) {
+  const item = document.createElement('article');
+  item.className = 'product-card';
+
+  const name = document.createElement('h3');
+  name.className = 'product-name';
+  name.textContent = product.name;
+
+  const collection = document.createElement('p');
+  collection.className = 'product-collection';
+  collection.textContent = `Колекција: ${product.collection}`;
+
+  const price = document.createElement('p');
+  price.className = 'product-price';
+  price.textContent = `Ориентациона цена: ${product.price} ден.`;
+
+  item.appendChild(name);
+  item.appendChild(collection);
+  item.appendChild(price);
+
+  if (!product.inStock) {
+    const stockBadge = document.createElement('span');
+    stockBadge.className = 'stock-badge';
+    stockBadge.textContent = 'Не е на залиха';
+    item.appendChild(stockBadge);
+  }
+
+  const link = document.createElement('a');
+  link.className = 'product-link';
+  link.href = product.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Види на puraperla.mk';
+  item.appendChild(link);
+
+  return item;
+}
+
 // Converts the answers object into true/false flags matching FLAGS in rules.js.
 function getFlags(answers) {
   const problems = answers.problems || [];
