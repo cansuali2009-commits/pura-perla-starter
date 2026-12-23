@@ -1,6 +1,7 @@
 
 let answers = {};
 let currentIndex = 0;
+lastProgress = 0;
 
 // Renders the welcome screen inside the main #app container.
 function start() {
@@ -22,6 +23,7 @@ function start() {
   startButton.textContent = 'Започни';
   startButton.addEventListener('click', () => {
     currentIndex = 0;
+    lastProgress = 0;
     showQuestion();
   });
 
@@ -44,6 +46,18 @@ function showQuestion() {
   const progress = document.createElement('p');
   progress.className = 'progress';
   progress.textContent = `Прашање ${currentIndex + 1} од ${QUESTIONS.length}`;
+  const progressTrack = document.createElement('div');
+progressTrack.className = 'progress-track';
+const progressFill = document.createElement('div');
+progressFill.className = 'progress-fill';
+progressFill.style.width = `${lastProgress}%`;
+progressTrack.appendChild(progressFill);
+
+const nextProgress = ((currentIndex + 1) / QUESTIONS.length) * 100;
+setTimeout(() => {
+  progressFill.style.width = `${nextProgress}%`;
+}, 20);
+lastProgress = nextProgress;
 
   const groupLabel = document.createElement('p');
   groupLabel.className = 'group-label';
@@ -90,6 +104,7 @@ function showQuestion() {
   }
 
   card.appendChild(progress);
+  card.appendChild(progressTrack);
   card.appendChild(groupLabel);
   card.appendChild(heading);
   card.appendChild(optionsBox);
